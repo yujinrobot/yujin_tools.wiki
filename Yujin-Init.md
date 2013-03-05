@@ -15,15 +15,20 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 ## Quick Start
 
 ```
+# Populate sources from http
 > yujin_init_workspace rocon https://raw.github.com/robotics-in-concert/rocon_concert/hydro-devel/rocon.rosinstall
-> cd rocon
-> yujin_init_build debug
+# From file
+> yujin_init_workspace rocon rocon.rosinstall
+# From our rosinstall database at https://github.com/yujinrobot/yujin_tools/blob/master/pip/yujin_tools/rosinstalls/groovy.yaml
+> yujin_init_workspace rocon rocon
 ```
 
 Key concept here is the creation of a parallel build directory - alot of customisation goes into this build directory, hence the sepearate `yujin_init_build` command. Some other examples instead of the above:
 
 ```
-cd rocon
+> cd rocon
+# A regular debug build
+> yujin_init_build debug
 # Create a build configured for release
 > yujin_init_build --release release
 # Install to a non-default location
