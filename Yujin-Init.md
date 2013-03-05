@@ -34,7 +34,7 @@ cd rocon
 
 ## Conveniences
 
-The yujin init build function sets up our usual `gnome-terminal`, `konsole` and `eclipse` launch scripts. These tap into the devel workspace if it is ready.
+The yujin init build function sets up our usual `gnome-terminal`, `konsole` and `eclipse` launch scripts. These source the devel workspace's `setup.bash` if it is ready, otherwise they just source the default `/opt/ros/groovy/setup.bash` to give access to catkin.
 
 In each directory there is also a `Makefile`. Type make help to see your build options.
 
