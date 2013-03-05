@@ -47,11 +47,24 @@ If you want to modularise your workspaces you can set up underlays to the curren
 > yujin_init_workspace ~/kobuki kobuki.rosinstall
 > yujin_init_workspace ~/turtlebot turtlebot.rosinstall
 > cd ~/ecl
-> yujin_init_build .
+> yujin_init_build debug
 > cd ~/kobuki
-> yujin_init_build --underlays="~/ecl/devel" .
+> yujin_init_build --underlays="~/ecl/debug/devel" .
 > cd ~/turtlebot
-> yujin_init_build --underlays="~/kobuki/devel;~/ecl/devel" .
+> yujin_init_build --underlays="~/kobuki/debug/devel;~/ecl/debug/devel" .
+```
+
+You can also underlay to the individual or even a shared install space rather than the devel spaces.
+
+```
+> yujin_init_workspace ~/ecl ecl.rosinstall
+> yujin_init_workspace ~/kobuki kobuki.rosinstall
+> cd ~/ecl
+> yujin_init_build --install=/opt/yujin/groovy debug
+> cd ~/kobuki
+> yujin_init_build --install=/opt/yujin/groovy --underlays="~/ecl/debug/devel" debug
+> cd ~/turtlebot
+> yujin_init_build --underlays="/opt/yujin/groovy" debug
 ```
 
 ## Other Notes
@@ -85,4 +98,3 @@ If you think about it, this makes sense. Suppose you want to native and cross-co
 ## Cross Compiling
 
 Todo
-
