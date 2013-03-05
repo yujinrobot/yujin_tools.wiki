@@ -97,4 +97,4 @@ If you think about it, this makes sense. Suppose you want to native and cross-co
 
 ## Cross Compiling
 
-Todo
+Started, but still TODO. Basic idea is to create a mini-repo of cmake toolchain and platform modules, and then list/bring them in when calling `yujin_init_build`.
