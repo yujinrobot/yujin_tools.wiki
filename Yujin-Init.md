@@ -1,4 +1,3 @@
-
 ## Overview
 
 We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
@@ -6,6 +5,12 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 1. Multiple underlays
 2. Handling the increasing number of cmake variables
 3. Cross compiling
+
+## Installation
+
+```
+> sudo pip install -U yujin_tools
+```
 
 ## Quick Start
 
