@@ -1,0 +1,83 @@
+
+## Overview
+
+We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
+
+1. Multiple underlays
+2. Handling the increasing number of cmake variables
+3. Cross compiling
+
+## Quick Start
+
+```
+> yujin_init_workspace rocon https://raw.github.com/robotics-in-concert/rocon_concert/hydro-devel/rocon.rosinstall
+> cd rocon
+> yujin_init_build debug
+```
+
+Key concept here is the creation of a parallel build directory - alot of customisation goes into this build directory, hence the sepearate `yujin_init_build` command. Some other examples instead of the above:
+
+```
+cd rocon
+# Create a build configured for release
+> yujin_init_build --release release
+# Install to a non-default location
+> yujin_init_build --install=/opt/yujin/groovy debug
+# Be bad and turn the workspace into a build directory (stops you having multiple parallel build dirs)
+> yujin_init_build .
+```
+
+## Conveniences
+
+The yujin init build function sets up our usual `gnome-terminal`, `konsole` and `eclipse` launch scripts. These tap into the devel workspace if it is ready.
+
+In each directory there is also a `Makefile`. Type make help to see your build options.
+
+## Underlays
+
+If you want to modularise your workspaces you can set up underlays to the current workspace. Example below assumes I've got the usual rosinstalls floating around in ~, but url's could also be used.
+
+```
+> yujin_init_workspace ~/ecl ecl.rosinstall
+> yujin_init_workspace ~/kobuki kobuki.rosinstall
+> yujin_init_workspace ~/turtlebot turtlebot.rosinstall
+> cd ~/ecl
+> yujin_init_build .
+> cd ~/kobuki
+> yujin_init_build --underlays="~/ecl/devel" .
+> cd ~/turtlebot
+> yujin_init_build --underlays="~/kobuki/devel;~/ecl/devel" .
+```
+
+## Other Notes
+
+**Rosinstalls**
+
+Previously, we used to fix fuerte or groovy information in the rosinstalls. e.g.
+
+```
+[
+{'setup-file': {'local-name': '/opt/ros/groovy/setup.sh'}},
+{'other': {'local-name': '/opt/ros/groovy/share/ros'}},
+{'other': {'local-name': '/opt/ros/groovy/share'}},
+{'other': {'local-name': '/opt/ros/groovy/stacks'}},
+{'git': {'local-name': 'rocon_multimaster', 'version': 'master', 'uri':'https://github.com/robotics-in-concert/rocon_multimaster.git'}},
+{'git': {'local-name': 'rocon_msgs', 'version': 'master', 'uri': 'https://github.com/robotics-in-concert/rocon_msgs.git'}}
+]
+```
+
+This is no longer needed. `wstool` is purely concerned about source directories and source directories only, so it should now be:
+
+```
+[
+{'git': {'local-name': 'rocon_multimaster', 'version': 'master', 'uri':'https://github.com/robotics-in-concert/rocon_multimaster.git'}},
+{'git': {'local-name': 'rocon_msgs', 'version': 'master', 'uri': 'https://github.com/robotics-in-concert/rocon_msgs.git'}}
+]
+```
+
+If you think about it, this makes sense. Suppose you want to native and cross-compile - the same sources should be usable, but `/opt/ros/groovy` is totally not usable for the cross compile. Such configuration should be in the build directory, not the source directory. Also note - the former rosinstall file is no longer compatible with newer versions of `wstool`.
+
+## Cross Compiling
+
+Todo
+
