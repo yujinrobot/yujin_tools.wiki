@@ -21,6 +21,13 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 > yujin_init_workspace rocon rocon.rosinstall
 # From our rosinstall database at https://github.com/yujinrobot/yujin_tools/blob/master/pip/yujin_tools/rosinstalls/groovy.yaml
 > yujin_init_workspace rocon rocon
+# OR if the default track is not groovy
+> yujin_init_workspace --track=groovy rocon rocon
+# OR if you want to set the default track first
+> yujin_init_workspace --get-default-track
+hydro
+> yujin_init_workspace --set-default-track=groovy
+> yujin_init_workspace rocon rocon
 ```
 
 Key concept here is the creation of a parallel build directory - alot of customisation goes into this build directory, hence the sepearate `yujin_init_build` command. Some other examples instead of the above:
