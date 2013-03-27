@@ -1,1 +1,1 @@
-* [Yujin Init Tools](wiki/yujin-init) : catkin development with `yujin_init_workspace` and `yujin_init`.
+* [Yujin Init Tools](wiki/yujin-init) : catkin development with `yujin_init_workspace` and `yujin_init_build`.
