@@ -16,10 +16,10 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 
 ```
 # Populate sources from http
-> yujin_init_workspace rocon https://raw.github.com/robotics-in-concert/rocon_concert/hydro-devel/rocon.rosinstall
+> yujin_init_workspace rocon https://raw.github.com/robotics-in-concert/rocon_concert/groovy-devel/rocon.rosinstall
 # From file
 > yujin_init_workspace rocon rocon.rosinstall
-# From our rosinstall database at https://github.com/yujinrobot/yujin_tools/blob/master/pip/yujin_tools/rosinstalls/groovy.yaml
+# From our rosinstall database at https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml
 > yujin_init_workspace rocon rocon
 # OR if the default track is not groovy
 > yujin_init_workspace --track=groovy rocon rocon
