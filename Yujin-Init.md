@@ -66,6 +66,15 @@ Note that you don't have to reset the configuration when pre-cleaning. It reuses
 ### Cross Compiling
 
 Toolchains and platform flags are selectable from a list (stored in the python module) or directories in `~/.yujin_tools/toolchains`, `~/.yujin_tools/platforms`. Here we truly make use of the parallel builds without alot of awkward sourcing as we jump from one build to another!
+
+First off, let's download some cross compilers - cmake toolchain and platform modules are of no use unless you actually download those toolchains!
+
+```
+> sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
+```
+
+Now the fun begins:
+
 ```
 # Native build
 > yujin_init_workspace ~/ecl_lite ecl_lite
@@ -75,8 +84,6 @@ Toolchains and platform flags are selectable from a list (stored in the python m
 # List the available cmake toolchain and platform modules
 > yujin_init_build --list-toolchains
 > yujin_init_build --list-platforms
-# Note, you still need to install the toolchains first!
-> sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
 > cd ~/ecl_lite
 > yujin_init_build --toolchain=ubuntu/arm-linux-gnueabi --platform=arm/arm1176jzf-s arm
 > cd arm; yujin_make
