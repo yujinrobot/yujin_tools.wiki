@@ -48,7 +48,7 @@ The default ros style for 99% of people. Key concept here is the creation of bui
 # Edit your config.cmake
 > yujin_make
 > yujin_make --tests
-> yujin_make --run_tests
+> yujin_make --run_tests  # currently broken awaiting a bugfix.
 > yujin_make --install
 > yujin_make --pre-clean  # note that you don't have to reset the configuration
 ```
