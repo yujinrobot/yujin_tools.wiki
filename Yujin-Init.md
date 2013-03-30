@@ -50,8 +50,9 @@ The default ros style for 99% of people. Key concept here is the creation of bui
 > yujin_make --tests
 > yujin_make --run_tests  # currently broken awaiting a bugfix.
 > yujin_make --install
-> yujin_make --pre-clean  # note that you don't have to reset the configuration
-```
+> yujin_make --pre-clean  ```
+
+Note that you don't have to reset the configuration when pre-cleaning. It reuses the `cache in config.cmake`.
 
 ### Parallel Build Folder
 
@@ -64,6 +65,7 @@ The default ros style for 99% of people. Key concept here is the creation of bui
 
 ### Cross Compiling
 
+Toolchains and platform flags are selectable from a list (stored in the python module) or directories in `~/.yujin_tools/toolchains`, `~/.yujin_tools/platforms`. 
 ```
 > yujin_init_workspace ~/ecl_lite ecl_lite
 > cd ~/ecl_lite
