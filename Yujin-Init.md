@@ -29,6 +29,7 @@ You can also set and use a rosinstall database (e.g. [yujin's database](https://
 # use set instead of get to configure the following
 > yujin_tools_settings --get-rosinstall-database-uri  
 > yujin_tools_settings --get-default-track
+> yujin_init_workspace --track=groovy --list-rosinstalls
 > yujin_init_workspace ~/ecl_lite ecl_lite
 ```
 
