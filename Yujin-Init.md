@@ -67,13 +67,16 @@ Note that you don't have to reset the configuration when pre-cleaning. It reuses
 
 Toolchains and platform flags are selectable from a list (stored in the python module) or directories in `~/.yujin_tools/toolchains`, `~/.yujin_tools/platforms`. 
 ```
-> sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
+# Native build
 > yujin_init_workspace ~/ecl_lite ecl_lite
 > cd ~/ecl_lite
 > yujin_init_build native
 > cd native; yujin_make
+# List the available cmake toolchain and platform modules
 > yujin_init_build --list-toolchains
 > yujin_init_build --list-platforms
+# Note, you still need to install the toolchains first!
+> sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
 > cd ~/ecl_lite
 > yujin_init_build --toolchain=ubuntu/arm-linux-gnueabihf --platform=arm/arm1176jzf-s arm
 > cd arm; yujin_make
