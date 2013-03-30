@@ -65,7 +65,7 @@ Note that you don't have to reset the configuration when pre-cleaning. It reuses
 
 ### Cross Compiling
 
-Toolchains and platform flags are selectable from a list (stored in the python module) or directories in `~/.yujin_tools/toolchains`, `~/.yujin_tools/platforms`. 
+Toolchains and platform flags are selectable from a list (stored in the python module) or directories in `~/.yujin_tools/toolchains`, `~/.yujin_tools/platforms`. Here we truly make use of the parallel builds without alot of awkward sourcing as we jump from one build to another!
 ```
 # Native build
 > yujin_init_workspace ~/ecl_lite ecl_lite
@@ -82,7 +82,7 @@ Toolchains and platform flags are selectable from a list (stored in the python m
 > cd arm; yujin_make
 ```
 
-Of course, it's not quite as simple as that. You have to know which platform can be used by which toolchain. For example, the arm1176jzf-s settings we used above, don't work for the armhf compiler. 
+Note that you have to know which platform can be used by which toolchain. For example, the arm1176jzf-s settings we used above, don't work for the armhf compiler. 
 
 ## Underlays
 
