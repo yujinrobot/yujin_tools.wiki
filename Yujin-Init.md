@@ -10,7 +10,6 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 
 ```
 > sudo pip install -U yujin_tools
-> sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
 ```
 
 Using the tools is a three step process, 1) init workspace, 2) init build, 3) make
@@ -68,6 +67,7 @@ Note that you don't have to reset the configuration when pre-cleaning. It reuses
 
 Toolchains and platform flags are selectable from a list (stored in the python module) or directories in `~/.yujin_tools/toolchains`, `~/.yujin_tools/platforms`. 
 ```
+> sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
 > yujin_init_workspace ~/ecl_lite ecl_lite
 > cd ~/ecl_lite
 > yujin_init_build native
