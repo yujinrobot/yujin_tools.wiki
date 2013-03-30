@@ -23,10 +23,11 @@ Regular `wstool` style initialisation with url's:
 > yujin_init_workspace ~/ecl_lite https://raw.github.com/stonier/ecl_core/groovy-devel/ecl_lite.rosinstall
 ```
 
-You can also set and use a rosinstall database (e.g. [yujin's databsae](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml) tuned to a particular rosdistro track:
+You can also set and use a rosinstall database (e.g. [yujin's database](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml) tuned to a particular rosdistro track):
 
 ```
-> yujin_tools_settings --get-rosinstall-database-uri  # use 'set' to configure
+# use set instead of get to configure the following
+> yujin_tools_settings --get-rosinstall-database-uri  
 > yujin_tools_settings --get-default-track
 > yujin_init_workspace ~/ecl_lite ecl_lite
 ```
