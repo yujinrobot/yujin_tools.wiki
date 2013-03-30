@@ -42,6 +42,7 @@ For the following, we assume an `ecl_lite` workspace initialisation as above:
 The default ros style for 99% of people. Key concept here is the creation of build directories - alot of customisation goes into this build directory which needs to be isolated from other builds and is constant from compile to compile, hence the separate `yujin_init_build` command. 
 
 ```
+> yujin_init_workspace ~/ecl_lite ecl_lite
 > cd ~/ecl_lite
 > yujin_init_build .
 # Edit your config.cmake
@@ -55,6 +56,7 @@ The default ros style for 99% of people. Key concept here is the creation of bui
 ### Parallel Build Folder
 
 ```
+> yujin_init_workspace ~/ecl_lite ecl_lite
 > cd ~/ecl_lite
 > yujin_init_build native
 > cd native; yujin_make
@@ -63,6 +65,7 @@ The default ros style for 99% of people. Key concept here is the creation of bui
 ### Cross Compiling
 
 ```
+> yujin_init_workspace ~/ecl_lite ecl_lite
 > cd ~/ecl_lite
 > yujin_init_build native
 > cd native; yujin_make
