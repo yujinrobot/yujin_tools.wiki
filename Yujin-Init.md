@@ -2,82 +2,109 @@
 
 We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
 
-1. Multiple underlays
-2. Handling the increasing number of cmake variables
+1. Multiple underlays (have to repeatedly source `setup.bash` scripts)
+2. Handling the increasing number of cmake variables (use cmake caches!)
 3. Cross compiling
 
 ## Installation
 
 ```
 > sudo pip install -U yujin_tools
+> sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
 ```
 
-## Quick Start
+Using the tools is a three step process, 1) init workspace, 2) init build, 3) make
+
+## Workspace Initialisation
+
+Regular `wstool` style initialisation with url's:
 
 ```
-# Populate sources from http
-> yujin_init_workspace rocon https://raw.github.com/robotics-in-concert/rocon_concert/groovy-devel/rocon.rosinstall
-# From file
-> yujin_init_workspace rocon rocon.rosinstall
-# From our rosinstall database at https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml
-> yujin_init_workspace rocon rocon
-# OR if the default track is not groovy
-> yujin_init_workspace --track=groovy rocon rocon
-# OR if you want to set the default track first
-> yujin_init_workspace --get-default-track
-hydro
-> yujin_init_workspace --set-default-track=groovy
-> yujin_init_workspace rocon rocon
+> yujin_init_workspace ~/ecl_lite https://raw.github.com/stonier/ecl_core/groovy-devel/ecl_lite.rosinstall
 ```
 
-Key concept here is the creation of a parallel build directory - alot of customisation goes into this build directory, hence the sepearate `yujin_init_build` command. Some other examples instead of the above:
+You can also set and use a rosinstall database (e.g. [yujin's databsae](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml) tuned to a particular rosdistro track:
 
 ```
-> cd rocon
-# A regular debug build
-> yujin_init_build debug
-# Create a build configured for release
-> yujin_init_build --release release
-# Install to a non-default location
-> yujin_init_build --install=/opt/yujin/groovy debug
-# Be bad and turn the workspace into a build directory (stops you having multiple parallel build dirs)
+> yujin_tools_settings --get-rosinstall-database-uri  # use 'set' to configure
+> yujin_tools_settings --get-default-track
+> yujin_init_workspace ~/ecl_lite ecl_lite
+```
+
+## Build Cases
+
+For the following, we assume an `ecl_lite` workspace initialisation as above:
+
+### Single Build Folder
+
+The default ros style for 99% of people. Key concept here is the creation of build directories - alot of customisation goes into this build directory which needs to be isolated from other builds and is constant from compile to compile, hence the separate `yujin_init_build` command. 
+
+```
+> cd ~/ecl_lite
 > yujin_init_build .
+# Edit your config.cmake
+> yujin_make
+> yujin_make --tests
+> yujin_make --run_tests
+> yujin_make --install
+> yujin_make --pre-clean  # note that you don't have to reset the configuration
 ```
 
-## Conveniences
+### Parallel Build Folder
 
-The yujin init build function sets up our usual `gnome-terminal`, `konsole` and `eclipse` launch scripts. These source the devel workspace's `setup.bash` if it is ready, otherwise they just source the default `/opt/ros/groovy/setup.bash` to give access to catkin.
+```
+> cd ~/ecl_lite
+> yujin_init_build native
+> cd native; yujin_make
+```
 
-In each directory there is also a `Makefile`. Type make help to see your build options.
+### Cross Compiling
+
+```
+> cd ~/ecl_lite
+> yujin_init_build native
+> cd native; yujin_make
+> yujin_init_build --list-toolchains
+> yujin_init_build --list-platforms
+> cd ~/ecl_lite
+> yujin_init_build --toolchain=ubuntu/arm-linux-gnueabihf --platform=arm/arm1176jzf-s arm
+> cd arm; yujin_make
+```
 
 ## Underlays
 
-If you want to modularise your workspaces you can set up underlays to the current workspace. Example below assumes I've got the usual rosinstalls floating around in ~, but url's could also be used.
+If you want to modularise your workspaces you can set up underlays to the current workspace (note we don't do any `setup.bash` sourcing here, all the information necessary comes from the underlay list). Example below assumes I've got the usual rosinstalls floating around in ~, but url's could also be used.
 
 ```
 > yujin_init_workspace ~/ecl ecl.rosinstall
 > yujin_init_workspace ~/kobuki kobuki.rosinstall
 > yujin_init_workspace ~/turtlebot turtlebot.rosinstall
 > cd ~/ecl
-> yujin_init_build debug
+> yujin_init_build .; yujin_make
 > cd ~/kobuki
-> yujin_init_build --underlays="~/ecl/debug/devel" .
+> yujin_init_build --underlays="~/ecl/debug/devel" .; yujin_make
 > cd ~/turtlebot
 > yujin_init_build --underlays="~/kobuki/debug/devel;~/ecl/debug/devel" .
+> yujin_make
 ```
 
 You can also underlay to the individual or even a shared install space rather than the devel spaces.
 
 ```
-> yujin_init_workspace ~/ecl ecl.rosinstall
-> yujin_init_workspace ~/kobuki kobuki.rosinstall
+> yujin_init_workspace ~/ecl ecl
+> yujin_init_workspace ~/kobuki kobuki
 > cd ~/ecl
-> yujin_init_build --install=/opt/yujin/groovy debug
+> yujin_init_build --install=/opt/yujin/groovy .
+> yujin_make --install
 > cd ~/kobuki
-> yujin_init_build --install=/opt/yujin/groovy --underlays="~/ecl/debug/devel" debug
-> cd ~/turtlebot
-> yujin_init_build --underlays="/opt/yujin/groovy" debug
+> yujin_init_build --install=/opt/yujin/groovy --underlays="/opt/yujin/groovy" .
+> yujin_make --install
+# Further workspaces can also use the shared /opt/yujin/groovy underlay as well.
 ```
+
+## Conveniences
+
+The yujin init build function also sets up our usual `gnome-terminal`, `konsole` and `eclipse` launch scripts. These source the devel workspace's `setup.bash` if it is ready. Use them as launchers.
 
 ## Other Notes
 
