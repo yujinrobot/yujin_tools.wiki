@@ -78,9 +78,11 @@ Toolchains and platform flags are selectable from a list (stored in the python m
 # Note, you still need to install the toolchains first!
 > sudo apt-get install g++-arm-linux-gnueabi g++-arm-linux-gnueabihf
 > cd ~/ecl_lite
-> yujin_init_build --toolchain=ubuntu/arm-linux-gnueabihf --platform=arm/arm1176jzf-s arm
+> yujin_init_build --toolchain=ubuntu/arm-linux-gnueabi --platform=arm/arm1176jzf-s arm
 > cd arm; yujin_make
 ```
+
+Of course, it's not quite as simple as that. You have to know which platform can be used by which toolchain. For example, the arm1176jzf-s settings we used above, don't work for the armhf compiler. 
 
 ## Underlays
 
