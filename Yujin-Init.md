@@ -89,17 +89,16 @@ Of course, it's not quite as simple as that. You have to know which platform can
 If you want to modularise your workspaces you can set up underlays to the current workspace (note we don't do any `setup.bash` sourcing here, all the information necessary comes from the underlay list). Example below assumes I've got the usual rosinstalls floating around in ~, but url's could also be used.
 
 ```
-> yujin_init_workspace ~/ecl ecl.rosinstall
-> yujin_init_workspace ~/kobuki kobuki.rosinstall
-> yujin_init_workspace ~/turtlebot turtlebot.rosinstall
+> yujin_init_workspace ~/ecl ecl
+> yujin_init_workspace ~/kobuki kobuki
 > cd ~/ecl
 > yujin_init_build .; yujin_make
 > cd ~/kobuki
-> yujin_init_build --underlays="~/ecl/debug/devel" .; yujin_make
-> cd ~/turtlebot
-> yujin_init_build --underlays="~/kobuki/debug/devel;~/ecl/debug/devel" .
+> yujin_init_build --underlays="~/ecl/devel" .; yujin_make
 > yujin_make
 ```
+
+When no catkin can be found in your sources or your underlays, then it will automatically try and add the underlay specified by the currently set default track (`yujin_tools_settings`), e.g. `/opt/ros/groovy` for track `groovy`.
 
 You can also underlay to the individual or even a shared install space rather than the devel spaces.
 
