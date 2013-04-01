@@ -10,6 +10,8 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 
 ```
 > sudo pip install -U yujin_tools
+# Make sure you have the latest ros build environment tools
+> sudo apt-get install python-rospkg python-catkin-pkg ros-groovy-catkin
 ```
 
 Using the tools is a three step process, 1) init workspace, 2) init build, 3) make
