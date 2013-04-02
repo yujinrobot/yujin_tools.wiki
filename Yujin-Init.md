@@ -2,9 +2,9 @@
 
 We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
 
-1. Multiple underlays (have to repeatedly source `setup.bash` scripts)
+1. Multiple underlays (have to repeatedly source `setup.bash` scripts and remember which ones you sourced!)
 2. Handling the increasing number of cmake variables (use cmake caches!)
-3. Cross compiling
+4. Cross compiling
 
 ## Installation
 
