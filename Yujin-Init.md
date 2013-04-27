@@ -120,7 +120,7 @@ You can also underlay to the individual or even a shared install space rather th
 > yujin_init_build --install=/opt/yujin/groovy .
 > yujin_make --install
 > cd ~/kobuki
-> yujin_init_build --install=/opt/yujin/groovy --underlays="/opt/yujin/groovy" .
+> yujin_init_build --install=/opt/yujin/groovy --underlays="/opt/ros/groovy;/opt/yujin/groovy" .
 > yujin_make --install
 # Further workspaces can also use the shared /opt/yujin/groovy underlay as well.
 ```
