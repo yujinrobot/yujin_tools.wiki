@@ -1,6 +1,15 @@
-[[TOC]]
+* [Overview](#Overview)
+* [Installation](#Installation)
+* [Workspace Initialisation](#Initialisation)
+* [Build Cases](#Cases)
+** [Single Build](#Single)
+** [Parallel Builds](#Parallel)
+** [Cross Compiling](#Cross)
+* [Underlays](#Underlays)
+* [Conveniences](#Conveniences)
+* [Other](#Other)
 
-## Overview
+## <a name="Overview"/> Overview
 
 We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
 
@@ -8,7 +17,7 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 2. Handling the increasing number of cmake variables (use cmake caches!)
 4. Cross compiling
 
-## Installation
+## <a name="Installation"/> Installation
 
 ```
 > sudo pip install -U yujin_tools
@@ -18,7 +27,7 @@ We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I di
 
 Using the tools is a three step process, 1) init workspace, 2) init build, 3) make
 
-## Workspace Initialisation
+## <a name="Initialisation"/> Workspace Initialisation
 
 Regular `wstool` style initialisation with url's:
 
@@ -37,13 +46,13 @@ You can also set and use a custom rosinstall database (e.g. [yujin's database](h
 > yujin_init_workspace ~/ecl_lite ecl_lite
 ```
 
-## Build Cases
+## <a name="Cases"/> Build Cases
 
 Key concept here is the creation of build directories - alot of customisation goes into this build directory which needs to be distinct from other builds and is constant from compile to compile, hence the separate `yujin_init_build` command. 
 
 For the following, we assume an `ecl_lite` workspace initialisation as above:
 
-### Single Build Folder
+### <a name="Single"/> Single Build Folder
 
 The default ros style for 99% of people. 
 ```
@@ -60,7 +69,7 @@ The default ros style for 99% of people.
 
 Note that you don't have to reset the configuration when pre-cleaning. It reuses the `cache in config.cmake`.
 
-### Parallel Build Folder
+### <a name="Parallel"/> Parallel Build Folder
 
 ```
 > yujin_init_workspace ~/ecl_lite ecl_lite
@@ -69,7 +78,7 @@ Note that you don't have to reset the configuration when pre-cleaning. It reuses
 > cd native; yujin_make
 ```
 
-### Cross Compiling
+### <a name="Cross"/> Cross Compiling
 
 Toolchains and platform flags are selectable from a list (stored in the python module) or directories in `~/.yujin_tools/toolchains`, `~/.yujin_tools/platforms`. Here we truly make use of the parallel builds without alot of awkward sourcing as we jump from one build to another!
 
@@ -97,7 +106,7 @@ Now the fun begins:
 
 Note that you have to know which platform can be used by which toolchain. For example, the arm1176jzf-s settings we used above, don't work for the armhf compiler. 
 
-## Underlays
+## <a name="Underlays"/> Underlays
 
 If you want to modularise your workspaces you can set up underlays to the current workspace (note we don't do any `setup.bash` sourcing here, all the information necessary comes from the underlay list). Example below assumes I've got the usual rosinstalls floating around in ~, but url's could also be used.
 
@@ -129,11 +138,11 @@ You can also underlay to the individual or even a shared install space rather th
 
 Note the underlays should be directed so that priority is given to the first in the list.
 
-## Conveniences
+## <a name="Conveniences"/> Conveniences
 
 The yujin init build function also sets up our usual `gnome-terminal`, `konsole` and `eclipse` launch scripts. These source the devel workspace's `setup.bash` if it is ready. Use them as launchers.
 
-## Other Notes
+## <a name="Other"/> Other Notes
 
 **Rosinstalls**
 
