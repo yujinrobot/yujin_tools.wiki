@@ -1,3 +1,5 @@
+[[TOC]]
+
 ## Overview
 
 We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
@@ -158,30 +160,3 @@ This is no longer needed. `wstool` is purely concerned about source directories 
 ```
 
 If you think about it, this makes sense. Suppose you want to native and cross-compile - the same sources should be usable, but `/opt/ros/groovy` is totally not usable for the cross compile. Such configuration should be in the build directory, not the source directory. Also note - the former rosinstall file is no longer compatible with newer versions of `wstool`.
-
-## Cross Compiling
-
-Basic idea is to create a mini-repo of cmake toolchain and platform modules, and then list/bring them in when calling `yujin_init_build`.
-
-Awaiting a bugfix on `catkin_make`: https://github.com/ros/catkin/issues/376
-
-```
-# List available toolchain and platform modules
-> yujin_init_build --list-toolchains
-> yujin_init_build --list-platforms
-```
-
-```
-> yujin_init_workspace ecl ecl.rosinstall
-> cd ecl
-# Native build
-> yujin_init_build debug
-> cd debug
-> make build
-> cd ..
-# Arm build (moves cmake modules into the parallel build directory)
-> yujin_init_build --toolchain=arm-linux-gnueabi --platform=Arm1176jzf-s arm
-# Finally compile as usual
-> cd arm
-> make build
-```
