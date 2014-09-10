@@ -11,11 +11,13 @@
 
 ## <a name="Overview"/> Overview
 
-We have two wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
+These tools are wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
 
-1. Multiple underlays (have to repeatedly source `setup.bash` scripts and remember which ones you sourced!)
+1. Multiple underlays
 2. Handling the increasing number of cmake variables (use cmake caches!)
-4. Cross compiling
+3. Cross compiling
+
+Multiple underlays are at best an inconvenience with catkin_make (have to source multiple setup.bash's along the way to setting up) and at worst, limited in the sense that it is complicated to contrive nonlinear underlay patterns (e.g. consider two independent underlays).
 
 ## <a name="Installation"/> Installation
 
@@ -29,13 +31,13 @@ Using the tools is a three step process, 1) init workspace, 2) init build, 3) ma
 
 ## <a name="Initialisation"/> Workspace Initialisation
 
-Regular `wstool` style initialisation with url's:
+Regular **wstool style** initialisation with url's:
 
 ```
 > yujin_init_workspace ~/ecl_lite https://raw.github.com/stonier/ecl_core/groovy-devel/ecl_lite.rosinstall
 ```
 
-You can also set and use a custom rosinstall database (e.g. [yujin's database](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml)). These are subdivided by track/rosdistro. Usage:
+You can also set and use a **custom rosinstall database** (e.g. [yujin's database](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml)). These are subdivided by track/rosdistro. Usage:
 
 ```
 # use set instead of get to configure the following
@@ -46,7 +48,7 @@ You can also set and use a custom rosinstall database (e.g. [yujin's database](h
 > yujin_init_workspace ~/ecl_lite ecl_lite
 ```
 
-You can also merge rosinstalls into an existing workspace. This can be down from the root (the directory below the src directory), or from anywhere if you've already sourced an already built yujin_make environment. Examples:
+You can also **merge** rosinstalls into an existing workspace. This can be down from the root (the directory below the src directory), or from anywhere if you've already sourced an already built yujin_make environment. Examples:
 
 ```
 # directly
