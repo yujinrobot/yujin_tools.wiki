@@ -7,7 +7,6 @@
  * [Cross Compiling](#Cross)
 * [Underlays](#Underlays)
 * [Conveniences](#Conveniences)
-* [Other](#Other)
 
 ## <a name="Overview"/> Overview
 
@@ -155,31 +154,3 @@ Note the underlays should be directed so that priority is given to the first in 
 ## <a name="Conveniences"/> Conveniences
 
 The yujin init build function also sets up our usual `gnome-terminal`, `konsole` and `eclipse` launch scripts. These source the devel workspace's `setup.bash` if it is ready. Use them as launchers.
-
-## <a name="Other"/> Other Notes
-
-**Rosinstalls**
-
-Previously, we used to fix fuerte or groovy information in the rosinstalls. e.g.
-
-```
-[
-{'setup-file': {'local-name': '/opt/ros/groovy/setup.sh'}},
-{'other': {'local-name': '/opt/ros/groovy/share/ros'}},
-{'other': {'local-name': '/opt/ros/groovy/share'}},
-{'other': {'local-name': '/opt/ros/groovy/stacks'}},
-{'git': {'local-name': 'rocon_multimaster', 'version': 'master', 'uri':'https://github.com/robotics-in-concert/rocon_multimaster.git'}},
-{'git': {'local-name': 'rocon_msgs', 'version': 'master', 'uri': 'https://github.com/robotics-in-concert/rocon_msgs.git'}}
-]
-```
-
-This is no longer needed. `wstool` is purely concerned about source directories and source directories only, so it should now be:
-
-```
-[
-{'git': {'local-name': 'rocon_multimaster', 'version': 'master', 'uri':'https://github.com/robotics-in-concert/rocon_multimaster.git'}},
-{'git': {'local-name': 'rocon_msgs', 'version': 'master', 'uri': 'https://github.com/robotics-in-concert/rocon_msgs.git'}}
-]
-```
-
-If you think about it, this makes sense. Suppose you want to native and cross-compile - the same sources should be usable, but `/opt/ros/groovy` is totally not usable for the cross compile. Such configuration should be in the build directory, not the source directory. Also note - the former rosinstall file is no longer compatible with newer versions of `wstool`.
