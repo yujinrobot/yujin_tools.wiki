@@ -74,9 +74,7 @@ You can also **merge** rosinstalls into an existing workspace. This can be down 
 
 ## <a name="Cases"/> Build Cases
 
-Key concept here is the creation of build directories - alot of customisation goes into this build directory which needs to be distinct from other builds and is constant from compile to compile, hence the separate `yujin_init_build` command. 
-
-For the following, we assume an `ecl_lite` workspace initialisation as above:
+Key concept here is the creation of **parallel build directories** - e.g. debug, release, arm cross-compiles or native builds. For the following, we assume an `ecl_lite` workspace initialisation as above:
 
 ### <a name="Single"/> Single Build Folder
 
