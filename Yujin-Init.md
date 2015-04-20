@@ -28,6 +28,19 @@ Multiple underlays are at best an inconvenience with catkin_make (have to source
 
 Using the tools is a three step process, 1) init workspace, 2) init build, 3) make
 
+## Quick Start
+
+A quick example of the usual steps for a source workspace on your pc:
+
+```
+> yujin_init_workspace ~/ecl_lite https://raw.github.com/stonier/ecl_core/groovy-devel/ecl_lite.rosinstall
+> cd ~/ecl_lite
+> yujin_init_build .
+> yujin_make --install-rosdeps
+> yujin_make
+> yujin_make --install
+```
+
 ## <a name="Initialisation"/> Workspace Initialisation
 
 Regular **wstool style** initialisation with url's:
