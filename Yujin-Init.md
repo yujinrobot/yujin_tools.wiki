@@ -74,7 +74,7 @@ You can also **merge** rosinstalls into an existing workspace. This can be down 
 
 ## <a name="Cases"/> Build Cases
 
-Key concept here is the creation of **parallel build directories** - e.g. debug, release, arm cross-compiles or native builds. For the following, we assume an `ecl_lite` workspace initialisation as above:
+Using a fairly standard concept here, that is the creation of **build directories** to house a build configuration - e.g. debug, release, arm cross-compiles or native builds. For the following, we assume an `ecl_lite` workspace initialisation as above:
 
 ### <a name="Single"/> Single Build Folder
 
