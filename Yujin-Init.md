@@ -61,7 +61,11 @@ You can also **merge** rosinstalls into an existing workspace. This can be down 
 > yujin_init_workspace -j5 --merge ecl
 ```
 
-You can also set the yujin tools (`yujin_init_workspace` et. al) to use a different track (rosdistro) from the default:
+## <a name="Databsase"/> The Rosinstall Database
+
+The rosinstall database is just a centralised set of yaml's, one for each track (rosdistro) that serves as an index of all rosinstalls that you make use of. See [yujin's database](https://github.com/yujinrobot/yujin_tools/tree/master/rosinstalls) for an example.
+
+By default, tools like `yujin_init_workspace` get their rosinstalls from the current default track setting. You can check and change to a **different track** by:
 
 ```
 # what is the current default?
@@ -71,7 +75,7 @@ indigo
 > yujin_tools_settings --set-default-track hydro
 ```
 
-You can even point it to your own **custom rosinstall database** (by default it uses [yujin's database](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml)). 
+You can even point it to your own **custom rosinstall database** (by default is uses the yujin robot database). 
 
 ```
 # where is the current rosinstall database?
@@ -82,8 +86,6 @@ https://raw.github.com/yujinrobot/yujin_tools/master/rosinstalls
 # Finally retrieve from your rosinstall database
 > yujin_init_workspace ~/my_foo my_foo
 ```
-The database itself just consists of yaml indexes for each rosdistro track. See [yujin's database](https://github.com/yujinrobot/yujin_tools/tree/master/rosinstalls) for an example.
-
 
 ## <a name="Cases"/> Build Cases
 
