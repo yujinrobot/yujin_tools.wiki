@@ -50,17 +50,6 @@ Regular **wstool style** initialisation with url's:
 > yujin_init_workspace ~/ecl_lite https://raw.github.com/stonier/ecl_core/groovy-devel/ecl_lite.rosinstall
 ```
 
-You can also set and use a **custom rosinstall database** (e.g. [yujin's database](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml)). These are subdivided by track/rosdistro. Usage:
-
-```
-# use set instead of get to configure the following
-> yujin_tools_settings --get-rosinstall-database-uri  
-> yujin_tools_settings --get-default-track
-> yujin_init_workspace --track=groovy --list-rosinstalls
-# Finally retrieve from your rosinstall database
-> yujin_init_workspace ~/ecl_lite ecl_lite
-```
-
 You can also **merge** rosinstalls into an existing workspace. This can be down from the root (the directory below the src directory), or from anywhere if you've already sourced an already built yujin_make environment. Examples:
 
 ```
@@ -71,6 +60,30 @@ You can also **merge** rosinstalls into an existing workspace. This can be down 
 # from rosinstall database
 > yujin_init_workspace -j5 --merge ecl
 ```
+
+You can also set the yujin tools (`yujin_init_workspace` et. al) to use a different track (rosdistro) from the default:
+
+```
+# what is the current default?
+> yujin_tools_settings --get-default-track
+indigo
+# set a different track default
+> yujin_tools_settings --set-default-track hydro
+```
+
+You can even point it to your own **custom rosinstall database** (by default it uses [yujin's database](https://github.com/yujinrobot/yujin_tools/blob/master/rosinstalls/groovy.yaml)). 
+
+```
+# where is the current rosinstall database?
+> yujin_tools_settings --get-rosinstall-database-uri  
+https://raw.github.com/yujinrobot/yujin_tools/master/rosinstalls
+# point at your own
+> yujin_tools_settings --set-rosinstall-database-uri https://raw.github.com/foo/rosinstall_database/master
+# Finally retrieve from your rosinstall database
+> yujin_init_workspace ~/my_foo my_foo
+```
+The database itself just consists of yaml indexes for each rosdistro track. See [yujin's database](https://github.com/yujinrobot/yujin_tools/tree/master/rosinstalls) for an example.
+
 
 ## <a name="Cases"/> Build Cases
 
