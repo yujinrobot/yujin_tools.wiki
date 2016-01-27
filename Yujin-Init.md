@@ -2,6 +2,7 @@
 * [Installation](#Installation)
 * [Quick Start](#Quick Start)
 * [Workspace Initialisation](#Initialisation)
+* [The Rosinstall Database](#Database)
 * [Build Cases](#Cases)
  * [Single Build](#Single)
  * [Parallel Builds](#Parallel)
@@ -22,9 +23,13 @@ Multiple underlays are at best an inconvenience with catkin_make (have to source
 ## <a name="Installation"/> Installation
 
 ```
+# from deb on yujin's repository
+> sudo sh -c 'echo "deb http://packages.yujinrobot.com/yujin/ubuntu trusty main" > /etc/apt/sources.list.d/yujin.list'
+> wget http://packages.yujinrobot.com/yujin.key -O - | sudo apt-key add -
+> sudo apt-get update
+> sudo apt-get install python-yujin-tools
+# alternatively get it from pip
 > sudo pip install -U yujin_tools
-# Make sure you have the latest ros build environment tools
-> sudo apt-get install python-rospkg python-catkin-pkg python-wstool ros-groovy-catkin
 ```
 
 Using the tools is a three step process, 1) init workspace, 2) init build, 3) make
