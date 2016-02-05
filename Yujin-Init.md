@@ -12,7 +12,8 @@
 
 ## <a name="Overview"/> Overview
 
-These tools are wrappers around `wstool` and `catkin_xxx` to help setup builds. I did this because ros currently doesn't have anything yet to help much in three different cases:
+These tools are wrappers around [wstool](http://wiki.ros.org/wstool) and [catkin](http://wiki.ros.org/catkin). Having a working knowledge of how these work is essential as the yujin tools do not replace these concepts but merely simplify and extend. These wrappers simplify the catkin build process for several use cases that the fundamental tools don't support very well. This includes:
+
 
 1. Multiple underlays
 2. Handling the increasing number of cmake variables (use cmake caches!)
